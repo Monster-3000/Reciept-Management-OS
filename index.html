@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Receipt Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Sidebar Navigation -->
+  <aside id="sidebar" class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="#home" class="nav-link" data-section="home">
+        <span>🏠</span> Home
+      </a>
+      <a href="#add-receipt" class="nav-link" data-section="add-receipt">
+        <span>➕</span> Add Receipt
+      </a>
+      <a href="#analytics" class="nav-link" data-section="analytics">
+        <span>📊</span> Analytics
+      </a>
+      <a href="#settings" class="nav-link" data-section="settings">
+        <span>⚙️</span> Settings
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Mobile Overlay -->
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <header>
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">☰</button>
+    <h1>Receipt Manager</h1>
+    <div class="header-actions">
+      <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Add Receipt Form Section (Visible by default) -->
+    <section id="section-add-receipt" class="content-section">
+      <div class="form-section">
+        <h2>Add New Receipt</h2>
+        <form id="receipt-form" aria-label="Add or edit a receipt">
+          <input type="hidden" id="receipt-id" />
+
+          <div class="form-group">
+            <label for="date">Date</label>
+            <input type="date" id="date" required />
+          </div>
+
+          <div class="form-group">
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" placeholder="e.g. 45.99" step="0.01" min="0" inputmode="decimal" required />
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" required>
+              <option value="">Select a category</option>
+              <option>Food</option>
+              <option>Travel</option>
+              <option>Shopping</option>
+              <option>Utilities</option>
+              <option>Entertainment</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="store">Store</label>
+            <input type="text" id="store" placeholder="e.g. Walmart" required />
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Notes</label>
+            <textarea id="notes" placeholder="Optional notes..." rows="3"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="save-btn">Add Receipt</button>
+            <button type="reset" id="cancel-btn" hidden>Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Saved Receipts List Section -->
+    <section id="section-receipts-list" class="content-section">
+      <!-- Search & Filters -->
+      <div class="filters-section">
+        <h2>Search & Filter Receipts</h2>
+        <div id="filters">
+          <input type="text" id="search-text" placeholder="Search store, notes, category..." />
+          <input type="date" id="filter-from" />
+          <input type="date" id="filter-to" />
+          <input type="number" id="filter-min" placeholder="Min amount" step="0.01" />
+          <input type="number" id="filter-max" placeholder="Max amount" step="0.01" />
+          <select id="filter-category">
+            <option value="">All categories</option>
+            <option>Food</option>
+            <option>Travel</option>
+            <option>Shopping</option>
+            <option>Utilities</option>
+            <option>Entertainment</option>
+            <option>Other</option>
+          </select>
+          <button id="clear-filters" type="button">Clear</button>
+        </div>
+      </div>
+
+      <!-- Receipt List -->
+      <div class="receipt-list-section">
+        <h2>Saved Receipts</h2>
+        <ul id="receipt-list" aria-live="polite"></ul>
+        <div id="empty-state" class="empty-state" hidden>
+          <p>No receipts yet. Add your first receipt using the form above!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Analytics Dashboard Section (Hidden by default) -->
+    <section id="section-analytics" class="content-section" hidden>
+      <div class="analytics-section">
+        <h2>Analytics Dashboard</h2>
+        <div id="analytics-summary" class="analytics-summary-card"></div>
+        <div class="analytics-chart-container">
+          <canvas id="analytics-chart" width="600" height="240" aria-label="Spending by category"></canvas>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Settings Section -->
+    <section id="section-settings" class="content-section" hidden>
+      <div class="form-section">
+        <h2>Settings</h2>
+        <div class="form-group">
+          <label>Theme</label>
+          <div>
+            <label>
+              <input type="radio" name="settings-theme" value="light" />
+              Light
+            </label>
+            <label style="margin-left:16px;">
+              <input type="radio" name="settings-theme" value="dark" />
+              Dark
+            </label>
+          </div>
+          <p class="muted">Choose your preferred theme. This will be saved and applied across sessions.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

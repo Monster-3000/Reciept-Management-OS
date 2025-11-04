@@ -1,0 +1,592 @@
+/* Theme Variables */
+:root {
+  --bg: #f8f9fa;
+  --text: #333;
+  --card: #fff;
+  --muted: #6c757d;
+  --border: #ccc;
+  --primary: #007bff;
+  --warn: #ffc107;
+  --danger: #dc3545;
+  --shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.dark-theme {
+  --bg: #0f1115;
+  --text: #e6e6e6;
+  --card: #171a21;
+  --muted: #9aa0a6;
+  --border: #2a2f3a;
+  --primary: #4a90e2;
+  --warn: #ffd166;
+  --danger: #ef476f;
+  --shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+/* Global Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+  transition: padding-left 0.3s ease;
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  transition: margin-left 0.3s ease;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+@media (max-width: 1023px) {
+  header {
+    padding-left: 50px; /* Make room for hamburger menu button on mobile/tablet */
+  }
+}
+
+@media (min-width: 1024px) {
+  header {
+    padding-left: 0; /* Reset padding on desktop */
+  }
+}
+
+h1 {
+  color: var(--text);
+  font-size: 1.75rem;
+  margin-bottom: 8px;
+}
+
+h2 {
+  color: var(--text);
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+}
+
+/* Header actions */
+.header-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+#theme-toggle {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: background 0.2s, border-color 0.2s, transform 0.1s;
+}
+
+#theme-toggle:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+#theme-toggle:active {
+  transform: scale(0.95);
+}
+
+/* ===== SIDEBAR NAVIGATION ===== */
+/* Hamburger Menu Button - Hidden on desktop, visible on mobile */
+.menu-toggle {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1001;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 1.5rem;
+  box-shadow: var(--shadow);
+  transition: background 0.2s, transform 0.1s;
+  display: none;
+}
+
+.menu-toggle:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.menu-toggle:active {
+  transform: scale(0.95);
+}
+
+/* Sidebar - Fixed on left for desktop, hidden/slide-in for mobile */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 250px;
+  height: 100vh;
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+  z-index: 1000;
+  transform: translateX(0);
+  transition: transform 0.3s ease;
+  overflow-y: auto;
+}
+
+/* Sidebar Navigation */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  padding: 80px 0 20px;
+  gap: 4px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+  border-left: 3px solid transparent;
+}
+
+.nav-link:hover {
+  background: rgba(0, 123, 255, 0.1);
+  border-left-color: var(--primary);
+  color: var(--primary);
+}
+
+.nav-link span {
+  font-size: 1.2rem;
+}
+
+/* Sidebar Overlay - Shows on mobile when sidebar is open */
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.sidebar-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Mobile: Sidebar hidden by default, slides in when toggled (≤599px) */
+@media (max-width: 599px) {
+  .sidebar {
+    transform: translateX(-100%);
+    width: 250px;
+  }
+  
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  
+  .menu-toggle {
+    display: block;
+  }
+  
+  body.sidebar-open {
+    overflow: hidden; /* Prevent body scroll when sidebar is open */
+  }
+  
+  body {
+    padding-left: 12px; /* Override desktop padding */
+  }
+}
+
+/* Tablet: Sidebar collapsible (600px-1023px) */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .sidebar {
+    transform: translateX(-100%);
+    width: 240px;
+  }
+  
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  
+  .menu-toggle {
+    display: block;
+  }
+  
+  body.sidebar-open {
+    overflow: hidden;
+  }
+  
+  body.sidebar-open main {
+    margin-left: 240px;
+    transition: margin-left 0.3s ease;
+  }
+  
+  body {
+    padding-left: 0; /* Reset desktop padding on tablet */
+  }
+}
+
+/* Desktop: Sidebar always visible (≥1024px) */
+@media (min-width: 1024px) {
+  .sidebar {
+    transform: translateX(0);
+    width: 250px;
+  }
+  
+  body {
+    padding-left: 266px; /* 250px sidebar + 16px gap */
+  }
+  
+  .menu-toggle {
+    display: none;
+  }
+  
+  .sidebar-overlay {
+    display: none;
+  }
+}
+
+/* Content Sections */
+.content-section {
+  width: 100%;
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Form Section */
+.form-section {
+  margin-bottom: 24px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--card);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+}
+
+input, textarea, select {
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  font-weight: 500;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+#save-btn {
+  background-color: var(--primary);
+  color: white;
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+#save-btn:hover {
+  opacity: 0.9;
+}
+
+#cancel-btn {
+  background-color: var(--muted);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+/* Receipt List Section */
+.receipt-list-section {
+  margin-bottom: 24px;
+}
+
+#receipt-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.receipt-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--card);
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.receipt-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.receipt-details {
+  flex: 1;
+}
+
+.receipt-details strong {
+  display: block;
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.receipt-details small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.receipt-actions {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.receipt-actions button {
+  flex: 1;
+  padding: 10px 16px;
+  font-size: 14px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.edit-btn {
+  background: var(--warn);
+  color: #000;
+}
+
+.edit-btn:hover {
+  opacity: 0.9;
+}
+
+.delete-btn {
+  background: var(--danger);
+  color: white;
+}
+
+.delete-btn:hover {
+  opacity: 0.9;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+  background: var(--card);
+  border-radius: 12px;
+  border: 1px dashed var(--border);
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* Filters */
+.filters-section {
+  margin-bottom: 24px;
+}
+
+#filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+#filters input,
+#filters select {
+  padding: 10px;
+  font-size: 14px;
+}
+
+#clear-filters {
+  padding: 10px 16px;
+  background: var(--muted);
+  color: white;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* Analytics Section */
+.analytics-section {
+  margin-bottom: 24px;
+}
+
+.analytics-summary-card {
+  margin-top: 8px;
+  margin-bottom: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+#analytics-summary {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.analytics-chart-container {
+  width: 100%;
+  max-width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  margin-top: 12px;
+}
+
+#analytics-chart {
+  width: 100%;
+  max-width: 100%;
+  display: block;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 599px) {
+  body {
+    padding: 12px;
+    padding-left: 12px; /* Ensure no sidebar padding on mobile */
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1.1rem;
+  }
+
+  form {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  #filters {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .receipt-item {
+    padding: 14px;
+  }
+
+  .receipt-actions {
+    flex-direction: column;
+  }
+
+  #analytics-chart {
+    height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 8px;
+  }
+
+  form {
+    padding: 12px;
+  }
+
+  input, textarea, select {
+    padding: 10px;
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+}
